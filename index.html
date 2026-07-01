@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Portfolio of a CS Student Developer specializing in React, Three.js, and Full-Stack development." />
+    <meta name="keywords" content="Portfolio, CS Student, Web Developer, React, Three.js, Node.js, Developer Portfolio" />
+    <meta name="author" content="DevFlow" />
+    <title>DevFlow | Developer Portfolio</title>
+    <script>
+      (function() {
+        // Force dark class immediately to prevent white flash
+        document.documentElement.classList.add('dark');
+        
+        const theme = localStorage.getItem('theme') || 'dark';
+        if (theme === 'light') {
+          document.documentElement.classList.remove('dark');
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+

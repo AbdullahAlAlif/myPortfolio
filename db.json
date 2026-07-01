@@ -1,0 +1,68 @@
+{
+  "about": {
+    "bio": "I am a final year Computer Science student with a passion for creative problem solving. My journey began with a simple 'Hello World' and evolved into building full-stack applications and exploring the frontiers of AI.",
+    "imageUrl": "https://picsum.photos/seed/dev/400/400",
+    "badges": [
+      "Python",
+      "JS",
+      "React",
+      "Node",
+      "Django",
+      "AI",
+      "ML",
+      "Deep Learning",
+      "Data Analysis"
+    ],
+    "socialLinks": [
+      {
+        "platform": "Github",
+        "url": "https://github.com"
+      },
+      {
+        "platform": "LinkedIn",
+        "url": "https://linkedin.com"
+      },
+      {
+        "platform": "Twitter",
+        "url": "https://twitter.com"
+      }
+    ],
+    "cvUrl": ""
+  },
+  "skills": [
+    {
+      "id": "1",
+      "year": "2021",
+      "title": "The Beginning",
+      "desc": "Started my CS degree and fell in love with Python and data structures."
+    },
+    {
+      "id": "2",
+      "year": "2022",
+      "title": "Frontend Era",
+      "desc": "Mastered React and CSS. Started building my first user-centric applications."
+    },
+    {
+      "id": "3",
+      "year": "2023",
+      "title": "Full-Stack & Three.js",
+      "desc": "Explored backend technologies and the world of 3D web development."
+    }
+  ],
+  "projects": [
+    {
+      "id": "1",
+      "title": "AI Sorter",
+      "githubUrl": "https://github.com",
+      "img": "https://picsum.photos/seed/ai/800/400",
+      "span": "md:col-span-2"
+    },
+    {
+      "id": "2",
+      "title": "Crypto Dashboard",
+      "githubUrl": "https://github.com",
+      "img": "https://picsum.photos/seed/crypto/400/400",
+      "span": "md:col-span-1"
+    }
+  ]
+}

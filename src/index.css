@@ -1,0 +1,91 @@
+@import "tailwindcss";
+
+@theme {
+  --color-background: var(--bg);
+  --color-foreground: var(--fg);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-fg);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-fg);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-fg);
+  --color-border: var(--border);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-fg);
+}
+
+:root {
+  --bg: #ffffff;
+  --fg: #000000;
+  --primary: #2563eb;
+  --primary-fg: #ffffff;
+  --secondary: #f4f4f5;
+  --secondary-fg: #18181b;
+  --card: #ffffff;
+  --card-fg: #000000;
+  --border: #e4e4e7;
+  --muted: #f4f4f5;
+  --muted-fg: #71717a;
+}
+
+.dark {
+  --bg: #030712;
+  --fg: #ffffff;
+  --primary: #3b82f6;
+  --primary-fg: #ffffff;
+  --secondary: #121212;
+  --secondary-fg: #a1a1aa;
+  --card: #0a0a0a;
+  --card-fg: #ffffff;
+  --border: #27272a;
+  --muted: #121212;
+  --muted-fg: #71717a;
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  background-color: var(--bg);
+  color: var(--fg);
+  transition: background-color 0.5s ease, color 0.5s ease;
+}
+
+/* Futuristic Cursor - Neon Cyan for Dark Mode */
+.dark body {
+  cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="%2338bdf8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><filter id="glow"><feGaussianBlur stdDeviation="1" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter><circle cx="12" cy="12" r="3" filter="url(%23glow)"></circle><path d="M12 2v4M12 18v4M2 12h4M18 12h4" filter="url(%23glow)"></path></svg>') 16 16, auto;
+}
+
+/* Futuristic Cursor - Deep Blue for Light Mode */
+html:not(.dark) body {
+  cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="%231d4ed8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M12 2v4M12 18v4M2 12h4M18 12h4"></path></svg>') 16 16, auto;
+}
+
+a, button, [role="button"] {
+  cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="%23f472b6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><filter id="glow-pink"><feGaussianBlur stdDeviation="1.5" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter><circle cx="12" cy="12" r="7" filter="url(%23glow-pink)"></circle><path d="m15 9-6 6M9 9l6 6" filter="url(%23glow-pink)"></path></svg>') 16 16, pointer !important;
+}
+
+.font-black-h1 {
+  font-size: clamp(60px, 10vw, 120px);
+  line-height: 0.85;
+  font-weight: 900;
+  letter-spacing: -0.05em;
+  text-transform: uppercase;
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.dark .glass-card {
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.bento-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+}

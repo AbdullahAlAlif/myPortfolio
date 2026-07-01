@@ -1,0 +1,6 @@
+{
+  "name": "DevFlow Portfolio",
+  "description": "A professional developer portfolio for final-year CS students featuring 3D hero sections, interactive bento-grid projects, a timeline of skills, and an AI assistant. Includes a secure OTP-based admin dashboard for content management.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["AI Chatbot", "3D Visualization", "Admin Dashboard"]
+}
