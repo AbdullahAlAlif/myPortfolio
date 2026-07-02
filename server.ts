@@ -11,8 +11,9 @@ import { getFirestore, doc, getDoc, setDoc } from "firebase/firestore";
 dotenv.config();
 
 const isCJS = typeof __filename !== "undefined" && typeof __dirname !== "undefined";
-const DB_PATH = path.join(isCJS ? __dirname : path.dirname(fileURLToPath(import.meta.url)), "db.json");
-const CONFIG_PATH = path.join(isCJS ? __dirname : path.dirname(fileURLToPath(import.meta.url)), "firebase-applet-config.json");
+const PROJECT_ROOT = isCJS ? path.join(__dirname, "..") : path.dirname(fileURLToPath(import.meta.url));
+const DB_PATH = path.join(PROJECT_ROOT, "db.json");
+const CONFIG_PATH = path.join(PROJECT_ROOT, "firebase-applet-config.json");
 
 const resend = process.env.RESEND_API_KEY ? new Resend(process.env.RESEND_API_KEY) : null;
 
@@ -61,6 +62,7 @@ async function initFirebase() {
     } else {
       // Fallback to local config file
       try {
+        console.log("[Firebase] Attempting to read config from:", CONFIG_PATH);
         const configData = await fs.readFile(CONFIG_PATH, "utf-8");
         firebaseConfig = JSON.parse(configData);
         console.log("[Firebase] Initializing from local config file.");
