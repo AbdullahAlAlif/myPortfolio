@@ -7,6 +7,7 @@ import dotenv from "dotenv";
 import fs from "fs/promises";
 import { initializeApp } from "firebase/app";
 import { getFirestore, doc, getDoc, setDoc } from "firebase/firestore";
+import { getAuth, signInAnonymously } from "firebase/auth";
 
 dotenv.config();
 
@@ -86,6 +87,15 @@ async function initFirebase() {
       db = getFirestore(app);
     }
     console.log("[Firebase] Firestore initialized successfully with DB ID:", firebaseConfig.firestoreDatabaseId || "(default)");
+
+    // Sign in anonymously to authenticate requests and bypass unauthenticated permission blocks
+    try {
+      const auth = getAuth(app);
+      await signInAnonymously(auth);
+      console.log("[Firebase] Signed in anonymously successfully to authenticate backend client!");
+    } catch (authErr: any) {
+      console.warn("[Firebase WARNING] Could not sign in anonymously:", authErr.message);
+    }
   } catch (err: any) {
     console.warn("[Firebase WARNING] Could not initialize Firestore. Using db.json fallback:", err.message);
   }
