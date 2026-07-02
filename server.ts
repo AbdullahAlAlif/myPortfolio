@@ -10,10 +10,9 @@ import { getFirestore, doc, getDoc, setDoc } from "firebase/firestore";
 
 dotenv.config();
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
-const DB_PATH = path.join(__dirname, "db.json");
-const CONFIG_PATH = path.join(__dirname, "firebase-applet-config.json");
+const isCJS = typeof __filename !== "undefined" && typeof __dirname !== "undefined";
+const DB_PATH = path.join(isCJS ? __dirname : path.dirname(fileURLToPath(import.meta.url)), "db.json");
+const CONFIG_PATH = path.join(isCJS ? __dirname : path.dirname(fileURLToPath(import.meta.url)), "firebase-applet-config.json");
 
 const resend = process.env.RESEND_API_KEY ? new Resend(process.env.RESEND_API_KEY) : null;
 
